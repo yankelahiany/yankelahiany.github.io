@@ -4,7 +4,10 @@
 <head>
 
 	<meta charset="utf-8">
-  <meta name="description" content="Yankel Lahiany Personal Website" />
+  <meta name="description" content="Yankel Lahiany: SR&amp;ED consultant and founder of SimplifiedClaim, based in Montréal." />
+  <meta property="og:title" content="Yankel Lahiany" />
+  <meta property="og:description" content="SR&amp;ED consultant and founder of SimplifiedClaim, based in Montréal." />
+  <meta property="og:type" content="website" />
   <meta name="author" content="Yankel Lahiany">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
@@ -24,12 +27,12 @@
   <link rel="stylesheet" type="text/css" href="css/fonts/fontello/css/fontello.css">
 
     <!-- STYLES -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" type="text/css" href="css/main.css">
-  <link rel="stylesheet" type="text/css" href="css/more.css">
-	<link rel="stylesheet" type="text/css" href="css/strip.css"/>
-	<link rel="stylesheet" type="text/css" href="css/tooltipster.bundle.min.css"/>
-	<link rel="stylesheet" type="text/css" href="css/tooltipster-sideTip-noir.min.css"/>
-	<link rel="stylesheet" href="css/jquery.fancybox.min.css" type="text/css" media="screen" />
+	<link rel="stylesheet" type="text/css" href="css/gifplayer.css">
+	<link rel="stylesheet" type="text/css" href="css/more.css">
 	<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css" integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU" crossorigin="anonymous">
 
 </head>
@@ -39,6 +42,21 @@
 
 	<!-- BG IMAGE / VIDEO -->
   <div class="media" id="background" ></div>
+  <!-- poster labels over the image -->
+  <div class="poster-hud" aria-hidden="true">
+    <span class="hud tl">Y. Lahiany</span>
+    <span class="hud tr">Montréal, QC</span>
+    <span class="hud bl">45.50&deg; N &middot; 73.57&deg; W</span>
+    <span class="hud br fig">Fig. 01</span>
+    <span class="hud-tag"></span>
+  </div>
+  <!-- white panel that slides over the image when a view needs more room -->
+  <div class="pane-bg"></div>
+
+  <!-- language switch -->
+  <div class="lang-switch" role="group" aria-label="Language">
+    <button type="button" data-set-lang="en" lang="en">EN</button><span aria-hidden="true">/</span><button type="button" data-set-lang="fr" lang="fr">FR</button>
+  </div>
 
     <!-- CONTENT-WRAP -->
     <div class="content-wrap">
@@ -46,57 +64,683 @@
         <!-- CONTENT -->
         <div class="content">
 
+          <!-- VIEW: HOME -->
+          <div class="view" id="view-home">
+
             <!-- TITLE -->
-        <div class="title">
-					<h1>
-					<!-- TEXTS TO BE TYPED -->
-					<span >Hi, there I'm Yankel<br></span>
-					<span id="typed"></span>
-					<div id="typed-strings">
-						<p><span class="highlight blue">Mechanical</span> Engineer</p>
-						<p>crafting <span class="text peach">experimental</span> products</p>
-						<p>3D printing <span class="text red">enthusiast</span></p>
-						<p>problem <span class="text green">solver</p>
-						<p><span class="highlight yellow">maker</span> of things</p>
-						<p><span class="highlight blue">Mechanical</span> Engineer<br>based in
-							<span class="text grey">MTL</span></p>
-					</div>
-					<!-- TEXTS TO BE TYPED -->
-
-				</h1>
-			</div>
+            <div class="title">
+              <h1>
+                <span lang="en">Hi there, I'm Yankel<br></span><span lang="fr">Bonjour, je suis Yankel<br></span>
+                <span id="typed"></span>
+                <!-- typed lines; js/i18n.js copies the active language into #typed-strings -->
+                <div id="typed-strings"></div>
+                <div id="typed-en" hidden>
+                  <p><span class="highlight blue">SR&amp;ED</span> consultant</p>
+                  <p>founder of <span class="text green">SimplifiedClaim</span></p>
+                  <p><span class="text red">non-dilutive</span> funding specialist</p>
+                  <p><span class="highlight yellow">day</span> trader</p>
+                  <p>based in <span class="text grey">Montréal</span></p>
+                </div>
+                <div id="typed-fr" hidden>
+                  <p>consultant <span class="highlight blue">RS&amp;DE</span></p>
+                  <p>fondateur de <span class="text green">SimplifiedClaim</span></p>
+                  <p>spécialiste du financement <span class="text red">non dilutif</span></p>
+                  <p><span class="highlight yellow">day</span> trader</p>
+                  <p>basé à <span class="text grey">Montréal</span></p>
+                </div>
+              </h1>
+            </div>
             <!-- TITLE -->
-
-
-          <!-- DESCRIPTION -->
-
-			<p>
-			Building simple and beautiful things for complex interfaces is what I enjoy most.
-			I am also interested in crafting minimal products and exploring new worlds.
-			</p>
-
-      <p>
-				You can take a look at my <a class="link-1 strip" data-strip-caption="<a target='_blank' href='Yankel_Lahiany_CV.pdf'>Download PDF</a> | Also available in English"  data-strip-options="side: 'left'" href="images/Yankel_Lahiany_CV.png" >resume</a> or go through
-				some of my <a data-fancybox data-type="iframe" class="link-1 mobileHide"  data-tooltip-content="#projects_content" href="projects.html">projects</a>
-				<a class="link-1 mobileShow" href="projects.html">projects</a>.
-
-				<div hidden class="tooltip_templates">
-					<span id="projects_content">
-						<img src="images/projects.gif"></img>
-					</span>
-				</div>
-
-      </p>
-            <p>For collaboration or questions:<br>
-            <a class="link-2" href="mailto:yankel.lahiany@gmail.com">yankel.lahiany@gmail.com</a>
-			</p>
-
-            <p>
-            	<a class="social-link linkedin" target="_blank" href="https://www.linkedin.com/in/yankel-lahiany-0bb172a0/"></a>
-                <!-- <a class="fab fa-btc" target="_blank" href="https://kutt.it/greycoin"></a> -->
-            </p>
 
             <!-- DESCRIPTION -->
+            <div lang="en">
+              <p>
+                I help Canadian tech companies fund their R&amp;D with non-dilutive capital: SR&amp;ED tax credits that bring cash back
+                without giving up equity. I also build the tools to do it faster. The other side of that ledger is investment: I trade
+                the markets and build research tools to understand how capital is priced and put to work. Outside of that I study
+                bioenergetics, and I design, 3D print and machine experimental products.
+              </p>
+              <p>
+                You can take a look at my <a class="link-1" href="#resume">resume</a> or go through
+                some of my <a class="link-1" href="#projects">projects</a>.
+              </p>
+              <p>I run <a class="link-1" target="_blank" href="https://simplifiedclaim.com/">SimplifiedClaim</a>,
+                an SR&amp;ED tax credit consultancy and software for Canadian technology companies.
+              </p>
+              <p>For collaboration or questions:<br>
+                <a class="link-2" href="mailto:yankel@simplifiedclaim.com">yankel@simplifiedclaim.com</a>
+              </p>
+            </div>
+            <div lang="fr">
+              <p>
+                J&rsquo;aide les entreprises technologiques canadiennes à financer leur R-D avec du capital non dilutif&nbsp;: des crédits
+                d&rsquo;impôt RS&amp;DE qui leur rapportent des liquidités sans céder de parts de l&rsquo;entreprise. Je développe aussi les outils
+                qui accélèrent ce travail. L&rsquo;autre côté du bilan, c&rsquo;est l&rsquo;investissement&nbsp;: je fais du trading et je développe
+                des outils de recherche pour comprendre comment le capital est évalué et déployé. En dehors de cela, j&rsquo;étudie la
+                bioénergétique, et je conçois, imprime en 3D et usine des produits expérimentaux.
+              </p>
+              <p>
+                Vous pouvez consulter mon <a class="link-1" href="#resume">CV</a> ou parcourir
+                certains de mes <a class="link-1" href="#projects">projets</a>.
+              </p>
+              <p>Je dirige <a class="link-1" target="_blank" href="https://simplifiedclaim.com/">SimplifiedClaim</a>,
+                un cabinet-conseil et un logiciel en crédits d&rsquo;impôt RS&amp;DE pour les entreprises technologiques canadiennes.
+              </p>
+              <p>Pour une collaboration ou des questions&nbsp;:<br>
+                <a class="link-2" href="mailto:yankel@simplifiedclaim.com">yankel@simplifiedclaim.com</a>
+              </p>
+            </div>
+
+            <p>
+              <a class="social-link linkedin" target="_blank" href="https://www.linkedin.com/in/yankel-lahiany-0bb172a0/"></a>
+            </p>
+            <!-- DESCRIPTION -->
+
+          </div>
+          <!-- VIEW: HOME -->
+
+          <!-- VIEW: PROJECTS -->
+          <div class="view" id="view-projects" hidden>
+            <p><a class="back-arrow" href="#home" aria-label="Back to main page" data-label-fr="Retour à l&rsquo;accueil" data-label-en="Back to main page"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a></p>
+            <div lang="en">
+              <h1 id="projects"><span class="highlight blue">Projects</span></h1>
+              <p class="lead">
+                A decade of work at the intersection of engineering, software and Canadian R&amp;D tax credits:
+                from CNC-machined parts and computer-vision robots to SolidWorks automation and the SaaS platform
+                I now run.
+              </p>
+              <h3 class="section-label">Expertise</h3>
+              <ul class="pillars">
+                <li><strong>SR&amp;ED &amp; R&amp;D tax credits</strong><span>Eligibility, T661 technical narratives, financial documentation, audit defense.</span></li>
+                <li><strong>Software</strong><span>Python, SQL, Node.js, TypeScript, Svelte, Flutter, PostgreSQL; multi-tenant SaaS and REST APIs.</span></li>
+                <li><strong>CAD &amp; fabrication</strong><span>SolidWorks (CSWP), DriveWorks Pro, parametric design, 3D printing, CNC machining, laser cutting.</span></li>
+                <li><strong>Trading</strong><span>Day trading and portfolio management, backed by in-house research tools.</span></li>
+                <li><strong>Bioenergetics</strong><span>Personal interest: Ray Peat&rsquo;s view of metabolism as an energy system.</span></li>
+              </ul>
+            </div>
+            <div lang="fr">
+              <h1><span class="highlight blue">Projets</span></h1>
+              <p class="lead">
+                Une décennie de travail à la croisée de l&rsquo;ingénierie, du logiciel et des crédits d&rsquo;impôt canadiens pour la R-D&nbsp;:
+                des pièces usinées sur CNC et des robots à vision par ordinateur jusqu&rsquo;à l&rsquo;automatisation SolidWorks et la
+                plateforme SaaS que je dirige aujourd&rsquo;hui.
+              </p>
+              <h3 class="section-label">Expertise</h3>
+              <ul class="pillars">
+                <li><strong>RS&amp;DE et crédits d&rsquo;impôt R-D</strong><span>Admissibilité, descriptions techniques T661, documentation financière, défense en vérification.</span></li>
+                <li><strong>Logiciel</strong><span>Python, SQL, Node.js, TypeScript, Svelte, Flutter, PostgreSQL&nbsp;; SaaS multilocataire et API REST.</span></li>
+                <li><strong>CAO et fabrication</strong><span>SolidWorks (CSWP), DriveWorks Pro, conception paramétrique, impression 3D, usinage CNC, découpe laser.</span></li>
+                <li><strong>Trading</strong><span>Day trading et gestion de portefeuille, appuyés par des outils de recherche maison.</span></li>
+                <li><strong>Bioénergétique</strong><span>Intérêt personnel&nbsp;: le métabolisme vu comme un système énergétique, selon Ray Peat.</span></li>
+              </ul>
+            </div>
+
+            <!-- SimplifiedClaim -->
+            <article class="case" data-shape="claim">
+              <div lang="en">
+                <div class="case-head">
+                  <h2>SimplifiedClaim</h2>
+                  <span class="case-meta">Founder &middot; 2026 &ndash; present</span>
+                </div>
+                <p class="case-sum">An SR&amp;ED consultancy and software platform I founded and built. It takes a Canadian tech company from &ldquo;do we qualify?&rdquo; to a filing-ready, CRA-defensible claim.</p>
+                <ul class="case-points">
+                  <li><strong>Instant readiness score:</strong> paste a URL or upload a deck and the work is scored against the CRA&rsquo;s five-question test.</li>
+                  <li><strong>Claim engine:</strong> a multi-tenant workspace with fiscal years and scenarios, general-ledger upload, federal and provincial credit calculation, and T661 export.</li>
+                  <li><strong>Automation:</strong> document classification and automatic CRA schedule generation, cutting preparation time and errors.</li>
+                  <li><strong>AI-native:</strong> the toolset is exposed through a CLI and MCP, so the scoring, classification and report generation run as modular skills inside AI assistants.</li>
+                </ul>
+                <p class="case-label">The SimplifiedClaim team&rsquo;s track record</p>
+                <div class="stats"><div class="stat"><span class="stat-num">330+</span><span class="stat-label">SR&amp;ED claims delivered</span></div><div class="stat"><span class="stat-num">$50M+</span><span class="stat-label">in tax credits secured</span></div><div class="stat"><span class="stat-num">99%+</span><span class="stat-label">audit success</span></div></div>
+                <p class="tags"><span>TypeScript</span><span>Svelte</span><span>Node.js</span><span>PostgreSQL</span><span>Python</span><span>MCP</span></p>
+                <p><a class="link-1" target="_blank" href="https://simplifiedclaim.com/">simplifiedclaim.com</a></p>
+              </div>
+              <div lang="fr">
+                <div class="case-head">
+                  <h2>SimplifiedClaim</h2>
+                  <span class="case-meta">Fondateur &middot; 2026 &ndash; aujourd&rsquo;hui</span>
+                </div>
+                <p class="case-sum">Un cabinet-conseil et une plateforme logicielle en RS&amp;DE que j&rsquo;ai fondés et développés. SimplifiedClaim mène une entreprise technologique canadienne de &laquo;&nbsp;sommes-nous admissibles?&nbsp;&raquo; à une demande prête à produire et défendable auprès de l&rsquo;ARC.</p>
+                <ul class="case-points">
+                  <li><strong>Score de préparation instantané&nbsp;:</strong> collez une URL ou téléversez une présentation, et le travail est évalué selon le test en cinq questions de l&rsquo;ARC.</li>
+                  <li><strong>Moteur de demandes&nbsp;:</strong> un espace multilocataire avec exercices financiers et scénarios, import du grand livre, calcul des crédits fédéraux et provinciaux, et export du T661.</li>
+                  <li><strong>Automatisation&nbsp;:</strong> classement des documents et génération automatique des annexes de l&rsquo;ARC, pour réduire le temps de préparation et les erreurs.</li>
+                  <li><strong>Conçu pour l&rsquo;IA&nbsp;:</strong> les outils sont accessibles par ligne de commande et par MCP, pour que l&rsquo;évaluation, le classement et la génération de rapports fonctionnent comme des compétences modulaires dans les assistants IA.</li>
+                </ul>
+                <p class="case-label">Le bilan de l&rsquo;équipe SimplifiedClaim</p>
+                <div class="stats"><div class="stat"><span class="stat-num">330+</span><span class="stat-label">demandes RS&amp;DE livrées</span></div><div class="stat"><span class="stat-num">50&nbsp;M$+</span><span class="stat-label">en crédits d&rsquo;impôt obtenus</span></div><div class="stat"><span class="stat-num">99&nbsp;%+</span><span class="stat-label">de réussite en vérification</span></div></div>
+                <p class="tags"><span>TypeScript</span><span>Svelte</span><span>Node.js</span><span>PostgreSQL</span><span>Python</span><span>MCP</span></p>
+                <p><a class="link-1" target="_blank" href="https://simplifiedclaim.com/">simplifiedclaim.com</a></p>
+              </div>
+            </article>
+
+            <!-- Boast -->
+            <article class="case" data-shape="bars">
+              <div lang="en">
+                <div class="case-head">
+                  <h2>SR&amp;ED delivery at scale</h2>
+                  <span class="case-meta">Boast.AI &middot; 2021 &ndash; 2026</span>
+                </div>
+                <p class="case-sum">I grew from Technical Solutions Manager to Team Lead to Delivery Manager, and was the primary strategic partner for my client portfolio.</p>
+                <ul class="case-points">
+                  <li><strong>80+ clients</strong> managed end to end, <strong>~$30M CAD</strong> in tax credits secured and <strong>&gt;$2M CAD</strong> in annual revenue delivered.</li>
+                  <li>Evaluated R&amp;D processes for eligibility, wrote the technical reports and financial documentation, and handled complex audit defenses.</li>
+                  <li>Led a team of 3&ndash;4 Technical Solutions Managers and trained them on delivery timelines and compliance standards.</li>
+                  <li>Received the <strong>Most Claims Completed</strong> award in 2023.</li>
+                </ul>
+              </div>
+              <div lang="fr">
+                <div class="case-head">
+                  <h2>La RS&amp;DE à grande échelle</h2>
+                  <span class="case-meta">Boast.AI &middot; 2021 &ndash; 2026</span>
+                </div>
+                <p class="case-sum">J&rsquo;ai évolué de gestionnaire de solutions techniques à chef d&rsquo;équipe, puis à gestionnaire de livraison, en tant que principal partenaire stratégique de mon portefeuille de clients.</p>
+                <ul class="case-points">
+                  <li><strong>Plus de 80 clients</strong> gérés de bout en bout, <strong>environ 30&nbsp;M$&nbsp;CA</strong> en crédits d&rsquo;impôt obtenus et <strong>plus de 2&nbsp;M$&nbsp;CA</strong> de revenus annuels livrés.</li>
+                  <li>Évaluation de l&rsquo;admissibilité des processus de R-D, rédaction des rapports techniques et de la documentation financière, et défense de dossiers complexes en vérification.</li>
+                  <li>Direction d&rsquo;une équipe de 3 à 4 gestionnaires de solutions techniques, formés aux échéanciers de livraison et aux normes de conformité.</li>
+                  <li>Lauréat du prix <strong>Most Claims Completed</strong> en 2023.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Maysy -->
+            <article class="case" data-shape="hub">
+              <div lang="en">
+                <div class="case-head">
+                  <h2>Maysy: multi-store retail hub</h2>
+                  <span class="case-meta">Maysy Coiffure Boutique &middot; retail systems</span>
+                </div>
+                <p class="case-sum">I turned standalone store tills into one connected retail system. Each store keeps selling on its own, and the owner sees sales, stock and customers across every store live, from one dashboard.</p>
+                <ul class="case-points">
+                  <li><strong>Resilient by design:</strong> every store runs independently and keeps selling even when the network is down, while its data flows securely to a central hub.</li>
+                  <li><strong>Migration:</strong> moved every store from the till software&rsquo;s embedded database to a production-grade one, carrying over products, customers and sales history.</li>
+                  <li><strong>Management dashboard:</strong> one place for sales, inventory, customers and staff across all stores, with live health monitoring of the whole system.</li>
+                  <li><strong>Remote operations:</strong> any store&rsquo;s till can be reached from the browser, analytics run on the combined data, and every store is backed up nightly with one-click restore.</li>
+                  <li><strong>Where it started:</strong> an open-source point-of-sale set up for the shop, with a tool that builds the product catalogue from barcodes.</li>
+                </ul>
+                <p class="tags"><span>Distributed systems</span><span>Databases</span><span>Networking</span><span>Dashboards</span><span>Analytics</span></p>
+              </div>
+              <div lang="fr">
+                <div class="case-head">
+                  <h2>Maysy&nbsp;: plateforme de vente multimagasin</h2>
+                  <span class="case-meta">Maysy Coiffure Boutique &middot; commerce de détail</span>
+                </div>
+                <p class="case-sum">J&rsquo;ai transformé des caisses isolées en un seul système de vente connecté. Chaque magasin continue de vendre de façon autonome, et la direction voit en direct les ventes, l&rsquo;inventaire et la clientèle de tous les magasins, dans un seul tableau de bord.</p>
+                <ul class="case-points">
+                  <li><strong>Résilient par conception&nbsp;:</strong> chaque magasin fonctionne de façon autonome et continue de vendre même sans réseau, pendant que ses données sont acheminées de façon sécurisée vers un serveur central.</li>
+                  <li><strong>Migration&nbsp;:</strong> passage de chaque magasin de la base de données intégrée du logiciel de caisse à une base de niveau production, en conservant les produits, la clientèle et l&rsquo;historique des ventes.</li>
+                  <li><strong>Tableau de bord de gestion&nbsp;:</strong> un seul endroit pour les ventes, l&rsquo;inventaire, la clientèle et le personnel de tous les magasins, avec une surveillance en direct de l&rsquo;état du système.</li>
+                  <li><strong>Opérations à distance&nbsp;:</strong> la caisse de chaque magasin est accessible depuis le navigateur, l&rsquo;analytique porte sur les données combinées, et chaque magasin est sauvegardé chaque nuit avec restauration en un clic.</li>
+                  <li><strong>Les débuts&nbsp;:</strong> un point de vente libre installé pour la boutique, avec un outil qui construit le catalogue de produits à partir des codes-barres.</li>
+                </ul>
+                <p class="tags"><span>Systèmes distribués</span><span>Bases de données</span><span>Réseautique</span><span>Tableaux de bord</span><span>Analytique</span></p>
+              </div>
+            </article>
+
+            <!-- Infrastructure -->
+            <article class="case" data-shape="rack">
+              <div lang="en">
+                <div class="case-head">
+                  <h2>Infrastructure, DevOps &amp; AI</h2>
+                  <span class="case-meta">Across every project</span>
+                </div>
+                <p class="case-sum">I don&rsquo;t just write software, I deploy, host and run it myself.</p>
+                <ul class="case-points">
+                  <li><strong>DevOps &amp; containers:</strong> services ship as Docker and Docker Compose stacks, from the restaurant order app to the retail hub, so they deploy the same way on any machine.</li>
+                  <li><strong>Server management:</strong> production databases, VPN networking, monitoring dashboards, and nightly backups with one-click restore, set up and maintained end to end.</li>
+                  <li><strong>AI:</strong> I build AI into products. SimplifiedClaim classifies documents automatically and exposes its tools to AI assistants through MCP and a command-line interface.</li>
+                  <li><strong>Programming:</strong> Python, SQL, TypeScript and Node.js, PHP, Flutter and C++, across web applications, data pipelines, automation and embedded systems.</li>
+                </ul>
+                <p class="tags"><span>DevOps</span><span>Docker</span><span>Server administration</span><span>AI</span><span>Python</span><span>TypeScript</span></p>
+              </div>
+              <div lang="fr">
+                <div class="case-head">
+                  <h2>Infrastructure, DevOps et IA</h2>
+                  <span class="case-meta">Dans tous mes projets</span>
+                </div>
+                <p class="case-sum">Je ne fais pas qu&rsquo;écrire du logiciel&nbsp;: je le déploie, l&rsquo;héberge et l&rsquo;exploite moi-même.</p>
+                <ul class="case-points">
+                  <li><strong>DevOps et conteneurs&nbsp;:</strong> les services sont livrés sous forme de piles Docker et Docker Compose, de l&rsquo;application de commandes du restaurant à la plateforme multimagasin, pour se déployer de la même façon sur n&rsquo;importe quelle machine.</li>
+                  <li><strong>Gestion de serveurs&nbsp;:</strong> bases de données de production, réseau VPN, tableaux de bord de surveillance et sauvegardes nocturnes avec restauration en un clic, mis en place et maintenus de bout en bout.</li>
+                  <li><strong>IA&nbsp;:</strong> j&rsquo;intègre l&rsquo;IA dans mes produits. SimplifiedClaim classe automatiquement les documents et rend ses outils accessibles aux assistants IA par MCP et par ligne de commande.</li>
+                  <li><strong>Programmation&nbsp;:</strong> Python, SQL, TypeScript et Node.js, PHP, Flutter et C++, pour des applications web, des pipelines de données, de l&rsquo;automatisation et des systèmes embarqués.</li>
+                </ul>
+                <p class="tags"><span>DevOps</span><span>Docker</span><span>Administration de serveurs</span><span>IA</span><span>Python</span><span>TypeScript</span></p>
+              </div>
+            </article>
+
+            <!-- SolidXperience -->
+            <article class="case" data-shape="gear">
+              <div lang="en">
+                <div class="case-head">
+                  <h2>CAD automation &amp; 3D configurators</h2>
+                  <span class="case-meta">SolidXperience &middot; 2018 &ndash; 2021</span>
+                </div>
+                <p class="case-sum">I led IT projects focused on SolidWorks automation and 3D product configurators.</p>
+                <ul class="case-points">
+                  <li>Led client projects from scoping through on-site installation and training.</li>
+                  <li>Built custom interfaces and macros in C++, Python and SQL to connect CAD, databases and business systems.</li>
+                  <li>Certified <strong>SolidWorks CSWP</strong> (2018) and <strong>DriveWorks Pro</strong> (2019).</li>
+                </ul>
+                <p class="tags"><span>SolidWorks API</span><span>DriveWorks Pro</span><span>C++</span><span>Python</span><span>SQL</span></p>
+              </div>
+              <div lang="fr">
+                <div class="case-head">
+                  <h2>Automatisation CAO et configurateurs 3D</h2>
+                  <span class="case-meta">SolidXperience &middot; 2018 &ndash; 2021</span>
+                </div>
+                <p class="case-sum">J&rsquo;ai dirigé des projets TI axés sur l&rsquo;automatisation SolidWorks et les configurateurs de produits 3D.</p>
+                <ul class="case-points">
+                  <li>Gestion de projets clients, de la définition jusqu&rsquo;à l&rsquo;installation sur place et à la formation.</li>
+                  <li>Développement d&rsquo;interfaces et de macros sur mesure en C++, Python et SQL pour relier la CAO, les bases de données et les systèmes d&rsquo;affaires.</li>
+                  <li>Certifié <strong>SolidWorks CSWP</strong> (2018) et <strong>DriveWorks Pro</strong> (2019).</li>
+                </ul>
+                <p class="tags"><span>API SolidWorks</span><span>DriveWorks Pro</span><span>C++</span><span>Python</span><span>SQL</span></p>
+              </div>
+            </article>
+
+            <!-- Le BSTRO -->
+            <article class="case" data-shape="cloche">
+              <div lang="en">
+                <div class="case-head">
+                  <h2>Le BSTRO: ordering &amp; menu system</h2>
+                  <span class="case-meta">Restaurant &middot; ordering platform</span>
+                </div>
+                <p class="case-sum">The digital side of a ready-to-eat restaurant: taking orders, managing the menu and publishing it.</p>
+                <ul class="case-points">
+                  <li><strong>Order management:</strong> one place to take and track customer orders, built around the restaurant&rsquo;s own menu, with sales analysis and an API that other systems can plug into.</li>
+                  <li><strong>Menu automation:</strong> the existing price-list spreadsheet becomes the single source for every menu, and designed menus are turned back into editable documents for the weekly and holiday boxes.</li>
+                </ul>
+                <p class="tags"><span>Web platform</span><span>Automation</span><span>Analytics</span><span>APIs</span></p>
+                <p><a class="link-2" href="#websites">All web projects &rarr;</a></p>
+              </div>
+              <div lang="fr">
+                <div class="case-head">
+                  <h2>Le BSTRO&nbsp;: commandes et menus</h2>
+                  <span class="case-meta">Restaurant &middot; plateforme de commandes</span>
+                </div>
+                <p class="case-sum">Le volet numérique d&rsquo;un restaurant de prêt-à-manger&nbsp;: prise de commandes, gestion du menu et publication.</p>
+                <ul class="case-points">
+                  <li><strong>Gestion des commandes&nbsp;:</strong> un seul endroit pour prendre et suivre les commandes des clients, construit autour du menu du restaurant, avec une analyse des ventes et une API à laquelle d&rsquo;autres systèmes peuvent se connecter.</li>
+                  <li><strong>Automatisation des menus&nbsp;:</strong> la liste de prix existante devient la source unique de tous les menus, et les menus mis en page redeviennent des documents modifiables pour les boîtes hebdomadaires et des fêtes.</li>
+                </ul>
+                <p class="tags"><span>Plateforme web</span><span>Automatisation</span><span>Analytique</span><span>API</span></p>
+                <p><a class="link-2" href="#websites">Tous les projets web &rarr;</a></p>
+              </div>
+            </article>
+
+            <!-- Trading -->
+            <article class="case" data-shape="candles">
+              <div lang="en">
+                <div class="case-head">
+                  <h2>Trading</h2>
+                  <span class="case-meta">Day trading &middot; portfolio management</span>
+                </div>
+                <p class="case-sum">Hands-on experience in day trading and portfolio management, backed by research tools I build myself.</p>
+                <ul class="case-points">
+                  <li><strong>Day trading:</strong> active intraday trading, with a data-driven approach to reading the market.</li>
+                  <li><strong>Portfolio management:</strong> building and managing a portfolio over the long term, balancing allocation and risk across market cycles.</li>
+                  <li><strong>In-house research tools:</strong> my own charting, indicator and data software to test ideas against years of market data.</li>
+                </ul>
+                <p class="tags"><span>Day trading</span><span>Portfolio management</span><span>Market research</span><span>Python</span></p>
+              </div>
+              <div lang="fr">
+                <div class="case-head">
+                  <h2>Trading</h2>
+                  <span class="case-meta">Day trading &middot; gestion de portefeuille</span>
+                </div>
+                <p class="case-sum">Une expérience concrète en day trading et en gestion de portefeuille, appuyée par des outils de recherche que je développe moi-même.</p>
+                <ul class="case-points">
+                  <li><strong>Day trading&nbsp;:</strong> négociation active intrajournalière, avec une lecture du marché fondée sur les données.</li>
+                  <li><strong>Gestion de portefeuille&nbsp;:</strong> construction et gestion d&rsquo;un portefeuille à long terme, en équilibrant répartition d&rsquo;actifs et risque au fil des cycles de marché.</li>
+                  <li><strong>Outils de recherche maison&nbsp;:</strong> mes propres logiciels de graphiques, d&rsquo;indicateurs et de données pour tester mes idées sur des années de données de marché.</li>
+                </ul>
+                <p class="tags"><span>Day trading</span><span>Gestion de portefeuille</span><span>Recherche de marché</span><span>Python</span></p>
+              </div>
+            </article>
+
+            <!-- Engineering -->
+            <article class="case" data-shape="gyro">
+              <div lang="en">
+                <div class="case-head">
+                  <h2>Mechatronics, vision &amp; fabrication</h2>
+                  <span class="case-meta">Concordia University &middot; B.Eng. Mechanical, 2017</span>
+                </div>
+                <ul class="case-points">
+                  <li><strong>Autonomous coastal clean-up boat:</strong> a solar-powered boat that detects floating debris with OpenCV on a Raspberry Pi and steers to collect it with a net. Motion control used PID loops modelled in MATLAB/Simulink, and the boat was designed in SolidWorks. The project ran for 8 months with a team of 6.</li>
+                  <li><strong>Computer-vision combat robot:</strong> an overhead camera tracks the robots and obstacles, and C++ feedback control plans trajectories to dodge and fire ping-pong balls.</li>
+                  <li><strong>Bare-metal RC car:</strong> ATmega328P programmed in C++ and assembly, with SPI, I&sup2;C and wireless links.</li>
+                  <li><strong>Machined aluminium gyroscope:</strong> made on a manual lathe and mill, with the same part also observed on a CNC machine.</li>
+                </ul>
+                <p class="tags"><span>OpenCV</span><span>MATLAB / Simulink</span><span>Arduino</span><span>Raspberry Pi</span><span>CNC</span><span>3D printing</span><span>Laser cutting</span></p>
+              </div>
+              <div lang="fr">
+                <div class="case-head">
+                  <h2>Mécatronique, vision et fabrication</h2>
+                  <span class="case-meta">Université Concordia &middot; Baccalauréat en génie mécanique, 2017</span>
+                </div>
+                <ul class="case-points">
+                  <li><strong>Bateau autonome de nettoyage côtier&nbsp;:</strong> un bateau solaire qui détecte les déchets flottants avec OpenCV sur un Raspberry Pi et se dirige pour les ramasser avec un filet. Le contrôle du mouvement reposait sur des régulateurs PID modélisés dans MATLAB/Simulink, et le bateau a été conçu dans SolidWorks. Projet de 8 mois mené en équipe de 6.</li>
+                  <li><strong>Robot de combat à vision par ordinateur&nbsp;:</strong> une caméra en surplomb suit les robots et les obstacles, et une commande par rétroaction en C++ planifie les trajectoires pour esquiver et lancer des balles de ping-pong.</li>
+                  <li><strong>Voiture téléguidée bas niveau&nbsp;:</strong> ATmega328P programmé en C++ et en assembleur, avec liaisons SPI, I&sup2;C et sans fil.</li>
+                  <li><strong>Gyroscope en aluminium usiné&nbsp;:</strong> fabriqué sur un tour et une fraiseuse manuels, avec observation de la même pièce sur une machine CNC.</li>
+                </ul>
+                <p class="tags"><span>OpenCV</span><span>MATLAB / Simulink</span><span>Arduino</span><span>Raspberry Pi</span><span>CNC</span><span>Impression 3D</span><span>Découpe laser</span></p>
+              </div>
+            </article>
+
+            <!-- Bioenergetics -->
+            <article class="case" data-shape="mito">
+              <div lang="en">
+                <div class="case-head">
+                  <h2>Bioenergetics</h2>
+                  <span class="case-meta">Personal interest &middot; Ray Peat</span>
+                </div>
+                <p class="case-sum">A long-standing interest of mine: Ray Peat&rsquo;s bioenergetic view of biology.</p>
+                <ul class="case-points">
+                  <li><strong>What it is:</strong> health comes down to how well our cells produce energy. Efficient oxidative metabolism, supported by thyroid hormone and enough sugar, keeps tissues warm, stable and resilient, while stress hormones and metabolic inefficiency push them toward degeneration.</li>
+                  <li><strong>Energy leads to structure:</strong> energy and structure go together at every level. A cell with plenty of energy builds and keeps its organization; a cell short of energy loses it.</li>
+                </ul>
+              </div>
+              <div lang="fr">
+                <div class="case-head">
+                  <h2>Bioénergétique</h2>
+                  <span class="case-meta">Intérêt personnel &middot; Ray Peat</span>
+                </div>
+                <p class="case-sum">Un intérêt de longue date&nbsp;: la vision bioénergétique de la biologie selon Ray Peat.</p>
+                <ul class="case-points">
+                  <li><strong>Ce que c&rsquo;est&nbsp;:</strong> la santé dépend de la capacité de nos cellules à produire de l&rsquo;énergie. Un métabolisme oxydatif efficace, soutenu par l&rsquo;hormone thyroïdienne et un apport suffisant en sucre, garde les tissus chauds, stables et résilients, alors que les hormones de stress et l&rsquo;inefficacité métabolique les poussent vers la dégénérescence.</li>
+                  <li><strong>L&rsquo;énergie mène à la structure&nbsp;:</strong> énergie et structure vont de pair à tous les niveaux. Une cellule qui dispose d&rsquo;assez d&rsquo;énergie construit et maintient son organisation&nbsp;; une cellule qui en manque la perd.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <!-- VIEW: PROJECTS -->
+
+          <!-- VIEW: WEBSITES -->
+          <div class="view" id="view-websites" hidden>
+            <p><a class="back-arrow" href="#projects" aria-label="Back to projects" data-label-fr="Retour aux projets" data-label-en="Back to projects"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a></p>
+            <div lang="en">
+              <h1><span class="highlight green">Website</span> projects</h1>
+              <ol>
+                <li><a class="link-1" target="_blank" href="https://lebstro.com/">Le BSTRO</a> | Online Restaurant Order System</li>
+                <li><a class="link-1" target="_blank" href="http://olcoptics.com/">OLC Optics</a> | Handmade Italian Eyewear | Website</li>
+                <li><a class="link-1" target="_blank" href="http://maysycoiffure.com/">Maysy Coiffure Boutique</a> | Hairdresser | Website</li>
+                <li><a class="link-1" target="_blank" href="https://larenaissancegourmet.com/">La Renaissance Gourmet</a> | Catering | Website</li>
+                <li><a class="link-1" target="_blank" href="https://maghrebadhesif.com/">Maghreb Adhésif</a> | Professional adhesive rolls and sheets, Casablanca | Website</li>
+              </ol>
+            </div>
+            <div lang="fr">
+              <h1>Projets de <span class="highlight green">sites web</span></h1>
+              <ol>
+                <li><a class="link-1" target="_blank" href="https://lebstro.com/">Le BSTRO</a> | Système de commande en ligne pour restaurant</li>
+                <li><a class="link-1" target="_blank" href="http://olcoptics.com/">OLC Optics</a> | Lunettes italiennes faites à la main | Site web</li>
+                <li><a class="link-1" target="_blank" href="http://maysycoiffure.com/">Maysy Coiffure Boutique</a> | Salon de coiffure | Site web</li>
+                <li><a class="link-1" target="_blank" href="https://larenaissancegourmet.com/">La Renaissance Gourmet</a> | Traiteur | Site web</li>
+                <li><a class="link-1" target="_blank" href="https://maghrebadhesif.com/">Maghreb Adhésif</a> | Rouleaux et feuilles adhésifs professionnels, Casablanca | Site web</li>
+              </ol>
+            </div>
+
+          </div>
+          <!-- VIEW: WEBSITES -->
+
+          <!-- VIEW: UNIVERSITY -->
+          <div class="view" id="view-university" hidden>
+            <p><a class="back-arrow" href="#projects" aria-label="Back to projects"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a></p>
+            <h1 id="projets-universitaires"><span class="highlight purple">Projets</span> universitaires</h1>
+            <p><em class="text purple">Réalisé au sein d’un cours universitaire</em></p>
+            <ol>
+            <li><a class="link-1" href="#university/bateau">Bateau automatisé de nettoyage côtier</a></li>
+            <li><a class="link-1" href="#university/voiture-telecommandee">Voiture télécommandée</a> - développement de contrôleur et microcontrôleur pour un système mécatronique réaliste.</li>
+            <li><a class="link-1" href="#university/robot-mobile">Processus d’automatisation d’un robot mobile avec vision par ordinateur</a></li>
+            <li><a  class="link-1" href="#university/gyroscope">Fabrication d’un objet (gyroscope) en aluminium</a> en utilisant des procédés de fabrication par machine (tour et fraiseuse). Observation du même procédé par machine-outil à commande numérique (CNC).</li>
+            </ol>
+            <h2 id="1-a-name-bateau-bateau-automatis-de-nettoyage-c-tier-a-">1. <a name="bateau">Bateau <span class="text coral">automatisé</span> de nettoyage côtier</a></h2>
+            <p><em>MATLAB, Simulink, microcontrôleur Arduino, Raspberry Pi, Python, OpenCV, SolidWorks, Linux</em></p>
+            <p>Un bateau autonome, reconnaissant les déchets à la surface de l’eau et se propulsant pour les ramasser à l’aide d’un système de filet. Le bateau se recharge grâce à l'énergie solaire et effectue une ronde journalière à une heure et un périmètre prédéterminé. Ce projet est le résultat d’un travail en équipe de six personnes ayant chacune des affinités dans une des facettes du projet. La combinaison de nos points fort à mener à bien ce projet. La durée de ce projet à été de deux semestre universitaire (environ huit mois). Les différentes facettes du projet étant, la conception et l’analyse mécanique du bateau en soit, l’utilisation de régulateur PID afin de mouvoir le bateau, et l’inclusion synergique d’un ordinateur sur le bateau ordonnant le mouvement. J’ai travaillé sur cette dernière partie, en codant en Python grâce au framework OpenCV un script étant capable de reconnaître un objet sur la surface de l’eau et d’y inclure les commandes nécessaires au mouvement du filet ainsi que des moteurs pour attraper l'objet repéré.</p>
+            <ul>
+            <li>Le régulateur PID est modélisé en utilisant MATLAB.  </li>
+            <li>La conception du bateau est modélisée sur SolidWorks.  </li>
+            <li>Le code python est exécuté sur une distribution adéquate de Linux sur Raspberry Pi (Raspbian).  </li>
+            <li>Le contrôleur Arduino est aussi commandé directement grâce au Raspberry Pi.  </li>
+            <li>Un mode manuel télécommandé est aussi implémenté pour test.</li>
+            </ul>
+
+            <div class="row">
+              <div class="column">
+            <img loading="lazy" alt="Photo projet bateau 1" onclick="openImg(this);" src="images/projets/bateau-1.jpg">
+              </div>
+              <div class="column">
+                <img loading="lazy" alt="Photo projet bateau 2" onclick="openImg(this);" src="images/projets/bateau-2.jpg">
+              </div>
+              <div class="column">
+                <img loading="lazy" alt="Photo projet bateau 3" onclick="openImg(this);" src="images/projets/bateau-3.jpg">
+              </div>
+              <div class="column">
+                <img loading="lazy" alt="Photo projet bateau 4" onclick="openImg(this);" src="images/projets/bateau-4.jpg">
+              </div>
+            </div>
+
+            <div class="container" style="display:block">
+              <span onclick="this.parentElement.style.display='none'" class="closebtn">&times;</span>
+            <img loading="lazy" id="expandedImg" style="width:100%" alt="Photo projet bateau 4" src="images/projets/bateau-4.jpg">
+              <div id="imgtext"></div>
+            </div>
+            <p>
+            <img loading="lazy" class="gif" data-wait="true" alt="Video projet bateau" style="width:100%" src="images/projets/bateau-5.jpg">
+            </p>
+            <h2 id="2-a-name-voiture-telecommandee-voiture-t-l-command-e-a-">2. <a name="voiture-telecommandee">Voiture télécommandée</a></h2>
+            <p><em>C++, Visual Studio, microcontrôleur Arduino, langage assembleur, robotique</em></p>
+            <p>Construire une voiture télécommandée en utilisant un microcontrôleur arduino, la difficulté du projet réside dans l’utilisation du registre et de la programmation en assembleur. Il s’agit d’optimiser le code pour une exécution plus fluide et dynamique ainsi que d’obtenir un meilleur contrôle sur la mémoire.</p>
+            <ul>
+            <li>Architecture de microcontrôleur: ATmega328P et outils de développement  </li>
+            <li>Entrée et sortie numériques (E/S parallèles, E/S série)  </li>
+            <li>Communication (SPI, I2C, sans fil)  </li>
+            <li>Programmation en langage C ++ et assembleur pour microcontrôleurs  </li>
+            <li>Mécatronique</li>
+            </ul>
+            <img loading="lazy" alt="Photo projet voiture telecommandee" style="width:100%" src="images/projets/voiture-arduino.jpg">
+            <h2 id="3-a-name-robot-mobile-processus-d-automatisation-d-un-robot-mobile-avec-vision-par-ordinateur-a-">3. <a name="robot-mobile">Processus d’automatisation d’un robot mobile avec <span class="text coral">vision par ordinateur</span></a></h2>
+            <p><em>C++, vision par ordinateur, Visual Studio, microcontrôleur Arduino, robotique</em></p>
+            <p>Développement d’un robot mobile contrôlé par un processus d’automatisation avec vision par ordinateur. Une camera est connecté à l’ordinateur, le robot est identifié ainsi que les obstacles et buts sur l’ordinateur et celui-ci envoie les commandes nécessaires pour mouvoir le robot et lui permettre de réagir aux mouvements repérés. Dans ce scénario, deux robots s’attaquent en s’envoyant des balles de ping-pong. Il s’agit d’éviter les balles et de contre attaquer pour toucher l’adversaire. Le robot intègre des actuateurs lui permettant de se mouvoir ainsi qu’un système de projectile afin d’attaquer l’adversaire.</p>
+            <ul>
+            <li>Programmation en C++ pour la mécatronique et l’automatisation  </li>
+            <li>Vision par ordinateur et analyse de l’image  </li>
+            <li>Modélisation et simulation des paramètres  </li>
+            <li>Commande de rétroaction (Feedback Loop)  </li>
+            <li>Optimisation et génération des trajectoires</li>
+            </ul>
+            <div class="row">
+              <div class="column">
+            <img loading="lazy" alt="Photo projet robot mobile 1" onclick="openImg2(this);" src="images/projets/robot-mobile-1.jpg">
+              </div>
+              <div class="column">
+                <img loading="lazy" alt="Photo projet robot mobile 2" onclick="openImg2(this);" src="images/projets/robot-mobile-2.jpg">
+              </div>
+              <div class="column">
+                <img loading="lazy" alt="Photo projet robot mobile 3" onclick="openImg2(this);" src="images/projets/robot-mobile-3.jpg">
+              </div>
+              <div class="column">
+                <img loading="lazy" alt="Photo projet robot mobile 4" onclick="openImg2(this);" src="images/projets/robot-mobile-4.jpg">
+              </div>
+            </div>
+
+            <div class="container" style="display:block">
+              <span onclick="this.parentElement.style.display='none'" class="closebtn">&times;</span>
+            <img loading="lazy" id="expandedImg2" style="width:100%" alt="Photo projet robot mobile 2" src="images/projets/robot-mobile-2.jpg">
+              <div id="imgtext"></div>
+            </div>
+
+            <h2 id="4-a-name-gyroscope-gyroscope-a-">4. <a name="gyroscope">Gyroscope</a></h2>
+            <div class="row">
+            <div class="column2">
+            <img loading="lazy" alt="Photo projet gyroscope 1" onclick="openImg3(this);" src="images/projets/gyroscope-1.jpg">
+            </div>
+            <div class="column2">
+            <img loading="lazy" alt="Photo projet gyroscope 2" onclick="openImg3(this);" src="images/projets/gyroscope-2.jpg">
+            </div>
+            <div class="column2">
+            <img loading="lazy" alt="Photo projet gyroscope 3" onclick="openImg3(this);" src="images/projets/gyroscope-3.jpg">
+            </div>
+            </div>
+            <div class="row">
+            <div class="column2">
+            <img loading="lazy" alt="Photo projet gyroscope 4" onclick="openImg3(this);" src="images/projets/gyroscope-4.jpg">
+            </div>
+            <div class="column2">
+            <img loading="lazy" alt="Photo projet gyroscope 5" onclick="openImg3(this);" src="images/projets/gyroscope-5.jpg">
+            </div>
+            <div class="column2">
+            <img loading="lazy" alt="Photo projet gyroscope 6" onclick="openImg3(this);" src="images/projets/gyroscope-6.jpg">
+            </div>
+            </div>
+
+            <div class="container" style="display:block">
+            <span onclick="this.parentElement.style.display='none'" class="closebtn">&times;</span>
+            <img loading="lazy" id="expandedImg3" style="width:100%" alt="Photo projet gyroscope 4" src="images/projets/gyroscope-4.jpg">
+            <div id="imgtext"></div>
+            </div>
+
+          </div>
+          <!-- VIEW: UNIVERSITY -->
+
+          <!-- VIEW: RESUME -->
+          <div class="view" id="view-resume" hidden>
+            <p><a class="back-arrow" href="#home" aria-label="Back to main page" data-label-fr="Retour à l&rsquo;accueil" data-label-en="Back to main page"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></a></p>
+            <div lang="en" class="cv">
+              <h1><span class="highlight blue">Resume</span></h1>
+              <p class="cv-actions">
+                <a class="link-1" target="_blank" href="Yankel_Lahiany_CV.pdf">Download PDF</a> |
+                <a class="link-1" target="_blank" href="Yankel_Lahiany_CV_FR.pdf">Version française (PDF)</a>
+              </p>
+              <header class="cv-head">
+                <h2>Yankel Lahiany</h2>
+                <p class="cv-contact">Montréal &middot; <a class="link-2" href="mailto:yankel@simplifiedclaim.com">yankel@simplifiedclaim.com</a></p>
+              </header>
+
+              <section>
+                <h3 class="section-label">Profile</h3>
+                <p>Founder and delivery manager with extensive experience in SR&amp;ED consultation and operational leadership, and a Bachelor of Mechanical Engineering. Expertise in managing large-scale client portfolios (80+), securing substantial tax credits and driving revenue growth. Proven ability to lead technical teams, handle complex audit defenses and optimize delivery workflows.</p>
+              </section>
+
+              <section>
+                <h3 class="section-label">Education</h3>
+                <ul>
+                  <li><strong>Bachelor of Mechanical Engineering</strong> | Concordia University (2017)</li>
+                  <li><strong>Certifications</strong> | DriveWorks Pro (2019), SolidWorks CSWP (2018)</li>
+                </ul>
+              </section>
+
+              <section>
+                <h3 class="section-label">Experience</h3>
+                <div class="cv-role">
+                  <div class="cv-role-head"><h4>Founder <span class="cv-org">| SimplifiedClaim</span></h4><span class="cv-dates">Mar 2026 &ndash; present</span></div>
+                  <ul>
+                    <li>Founded and operate an SR&amp;ED tax credit consultancy providing CRA-compliant technical reporting and strategic advisory services to Canadian technology companies.</li>
+                    <li>Built proprietary tools including instant eligibility scoring, automated document classification and automatic CRA schedule generation to accelerate claim preparation and improve accuracy.</li>
+                  </ul>
+                </div>
+                <div class="cv-role">
+                  <div class="cv-role-head"><h4>Delivery Manager <span class="cv-org">| Boast.AI</span></h4><span class="cv-dates">Apr 2025 &ndash; Mar 2026</span></div>
+                </div>
+                <div class="cv-role">
+                  <div class="cv-role-head"><h4>Team Lead <span class="cv-org">| Boast.AI</span></h4><span class="cv-dates">Oct 2024 &ndash; Apr 2025</span></div>
+                </div>
+                <div class="cv-role">
+                  <div class="cv-role-head"><h4>Technical Solutions Manager <span class="cv-org">| Boast.AI</span></h4><span class="cv-dates">Jul 2021 &ndash; Oct 2024</span></div>
+                  <ul>
+                    <li>Managed a portfolio of 80+ clients as primary strategic partner, driving customer satisfaction, retention and consistent delivery quality; oversaw delivery of &gt;$2M CAD in annual revenue and secured approximately $30M CAD in tax credits for customers.</li>
+                    <li>Led a team of 3&ndash;4, supporting project completion and training Technical Solutions Managers on delivery timelines and compliance standards.</li>
+                    <li>Evaluated client processes for SR&amp;ED eligibility, prepared comprehensive technical reports and financial documentation, and oversaw planning, execution and delivery of multiple concurrent projects.</li>
+                    <li>Maintained proactive client communication fostering long-term relationships; recognized with the Most Claims Completed award, 2023.</li>
+                  </ul>
+                </div>
+                <div class="cv-role">
+                  <div class="cv-role-head"><h4>Solutions Specialist <span class="cv-org">| SolidXperience</span></h4><span class="cv-dates">Nov 2018 &ndash; Jul 2021</span></div>
+                  <ul>
+                    <li>Led IT projects focusing on SolidWorks automation and 3D product configurators, managing timelines, client communications and on-site product installations with training delivery.</li>
+                    <li>Developed custom interfaces and macros (C++, Python, SQL) to establish efficient links between services.</li>
+                  </ul>
+                </div>
+              </section>
+
+              <section>
+                <h3 class="section-label">AI tools &amp; technical proficiency</h3>
+                <ul>
+                  <li><strong>AI systems architecture:</strong> designed and deployed proprietary AI-driven tools (automated scoring, document classification, structured report generation) as modular, MCP-accessible skills; power user of LLMs for technical writing and compliance workflows.</li>
+                  <li><strong>Full-stack development:</strong> Python, SQL, Node.js, TypeScript, Svelte, Flutter and PostgreSQL for web and mobile apps, from utility tools to multi-tenant SaaS platforms, plus REST API integrations and custom financial and tax logic.</li>
+                  <li><strong>CAD &amp; fabrication:</strong> SolidWorks (CSWP), DriveWorks Pro, parametric design, 3D printing, CNC machining and laser cutting for custom robotics and complex-geometry assemblies.</li>
+                </ul>
+              </section>
+            </div>
+            <div lang="fr" class="cv">
+              <h1><span class="highlight blue">CV</span></h1>
+              <p class="cv-actions">
+                <a class="link-1" target="_blank" href="Yankel_Lahiany_CV_FR.pdf">Télécharger le PDF</a> |
+                <a class="link-1" target="_blank" href="Yankel_Lahiany_CV.pdf">English version (PDF)</a>
+              </p>
+              <header class="cv-head">
+                <h2>Yankel Lahiany</h2>
+                <p class="cv-contact">Montréal &middot; <a class="link-2" href="mailto:yankel@simplifiedclaim.com">yankel@simplifiedclaim.com</a></p>
+              </header>
+
+              <section>
+                <h3 class="section-label">Profil</h3>
+                <p>Fondateur et gestionnaire de livraison possédant une vaste expérience en consultation RS&amp;DE et en leadership opérationnel, titulaire d&rsquo;un baccalauréat en génie mécanique. Expertise dans la gestion de grands portefeuilles de clients (80+), l&rsquo;obtention de crédits d&rsquo;impôt importants et la croissance des revenus. Capacité démontrée à diriger des équipes techniques, à mener des défenses complexes en vérification et à optimiser les processus de livraison.</p>
+              </section>
+
+              <section>
+                <h3 class="section-label">Formation</h3>
+                <ul>
+                  <li><strong>Baccalauréat en génie mécanique</strong> | Université Concordia (2017)</li>
+                  <li><strong>Certifications</strong> | DriveWorks Pro (2019), SolidWorks CSWP (2018)</li>
+                </ul>
+              </section>
+
+              <section>
+                <h3 class="section-label">Expérience</h3>
+                <div class="cv-role">
+                  <div class="cv-role-head"><h4>Fondateur <span class="cv-org">| SimplifiedClaim</span></h4><span class="cv-dates">mars 2026 &ndash; aujourd&rsquo;hui</span></div>
+                  <ul>
+                    <li>Fondation et exploitation d&rsquo;un cabinet-conseil en crédits d&rsquo;impôt RS&amp;DE offrant des rapports techniques conformes aux exigences de l&rsquo;ARC et des services-conseils stratégiques aux entreprises technologiques canadiennes.</li>
+                    <li>Développement d&rsquo;outils exclusifs, dont l&rsquo;évaluation instantanée de l&rsquo;admissibilité, le classement automatisé des documents et la génération automatique des annexes de l&rsquo;ARC, pour accélérer la préparation des demandes et en améliorer l&rsquo;exactitude.</li>
+                  </ul>
+                </div>
+                <div class="cv-role">
+                  <div class="cv-role-head"><h4>Gestionnaire de livraison <span class="cv-org">| Boast.AI</span></h4><span class="cv-dates">avr. 2025 &ndash; mars 2026</span></div>
+                </div>
+                <div class="cv-role">
+                  <div class="cv-role-head"><h4>Chef d&rsquo;équipe <span class="cv-org">| Boast.AI</span></h4><span class="cv-dates">oct. 2024 &ndash; avr. 2025</span></div>
+                </div>
+                <div class="cv-role">
+                  <div class="cv-role-head"><h4>Gestionnaire de solutions techniques <span class="cv-org">| Boast.AI</span></h4><span class="cv-dates">juill. 2021 &ndash; oct. 2024</span></div>
+                  <ul>
+                    <li>Gestion d&rsquo;un portefeuille de plus de 80 clients à titre de principal partenaire stratégique, en assurant la satisfaction, la fidélisation et une qualité de livraison constante&nbsp;; supervision de plus de 2&nbsp;M$&nbsp;CA de revenus annuels et obtention d&rsquo;environ 30&nbsp;M$&nbsp;CA en crédits d&rsquo;impôt pour les clients.</li>
+                    <li>Direction d&rsquo;une équipe de 3 à 4 personnes, soutien à l&rsquo;achèvement des projets et formation des gestionnaires de solutions techniques aux échéanciers de livraison et aux normes de conformité.</li>
+                    <li>Évaluation de l&rsquo;admissibilité des processus clients à la RS&amp;DE, préparation de rapports techniques et de documentation financière complets, et supervision de la planification, de l&rsquo;exécution et de la livraison de plusieurs projets simultanés.</li>
+                    <li>Communication proactive avec les clients favorisant des relations à long terme&nbsp;; lauréat du prix Most Claims Completed en 2023.</li>
+                  </ul>
+                </div>
+                <div class="cv-role">
+                  <div class="cv-role-head"><h4>Spécialiste des solutions <span class="cv-org">| SolidXperience</span></h4><span class="cv-dates">nov. 2018 &ndash; juill. 2021</span></div>
+                  <ul>
+                    <li>Direction de projets TI axés sur l&rsquo;automatisation SolidWorks et les configurateurs de produits 3D&nbsp;: échéanciers, communications avec les clients, installations sur place et formation.</li>
+                    <li>Développement d&rsquo;interfaces et de macros sur mesure (C++, Python, SQL) pour relier efficacement les services.</li>
+                  </ul>
+                </div>
+              </section>
+
+              <section>
+                <h3 class="section-label">Outils d&rsquo;IA et compétences techniques</h3>
+                <ul>
+                  <li><strong>Architecture de systèmes d&rsquo;IA&nbsp;:</strong> conception et déploiement d&rsquo;outils exclusifs fondés sur l&rsquo;IA (évaluation automatisée, classement de documents, génération de rapports structurés) sous forme de compétences modulaires accessibles par MCP&nbsp;; utilisateur avancé des LLM pour la rédaction technique et les processus de conformité.</li>
+                  <li><strong>Développement full-stack&nbsp;:</strong> Python, SQL, Node.js, TypeScript, Svelte, Flutter et PostgreSQL pour des applications web et mobiles, des outils utilitaires aux plateformes SaaS multilocataires, ainsi que des intégrations d&rsquo;API REST et de la logique financière et fiscale sur mesure.</li>
+                  <li><strong>CAO et fabrication&nbsp;:</strong> SolidWorks (CSWP), DriveWorks Pro, conception paramétrique, impression 3D, usinage CNC et découpe laser pour de la robotique sur mesure et des assemblages à géométrie complexe.</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+          <!-- VIEW: RESUME -->
 
         </div>
     <!-- CONTENT -->
@@ -106,18 +750,17 @@
 
 
     <!-- SCRIPTS -->
+	<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+	<script src="js/i18n.js"></script>
 	<script src="js/main.js"></script>
 	<script src="js/more.js"></script>
+	<script src="js/holo.js"></script>
+	<script type="module" src="js/scene.js"></script>
+	<script type="module" src="js/resume-particles.js"></script>
 	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-	<script type="text/javascript" src="js/strip.pkgd.min.js"></script>
-	<script type="text/javascript" src="js/tooltipster.bundle.min.js"></script>
-	<script type="text/javascript" src="js/jquery.fancybox.min.js"></script>
-	<script type="text/javascript">
-		$(document).ready(function() {
-			$('.tooltip').tooltipster({
-				theme: 'tooltipster-noir'
-			});
-		});
+	<script src="js/gifplayer.js"></script>
+	<script>
+		$(document).ready(function(){ $('.gif').gifplayer(); });
 	</script>
 
 

@@ -5,7 +5,7 @@
    document.addEventListener("DOMContentLoaded", function() {
 
 	   // VIDEO BACKGROUND
-     var images = ['banner-1.jpg', 'banner-2.jpg', 'banner-3.jpg', 'banner-4.jpg', 'banner-5.jpg','banner-6.jpg','banner-7.jpg','banner-8.jpg','banner-9.jpg','banner-10.jpg'];
+     var images = ['banner-1.jpg', 'banner-2.jpg', 'banner-3.jpg', 'banner-4.jpg', 'banner-5.jpg','banner-6.jpg','banner-7.jpg','banner-8.jpg','banner-9.jpg','banner-10.jpg','banner-11.jpg','banner-12.jpg'];
      $('#background').css({'background-image': 'url(images/' + images[Math.floor(Math.random() * images.length)] + ')'});
 
 	}); // dom loaded
