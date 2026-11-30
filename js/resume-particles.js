@@ -213,14 +213,19 @@ function init() {
 	});
 
 	const mouse = { x: -1e5, y: -1e5, tx: -1e5, ty: -1e5 };
-	window.addEventListener('mousemove', e => {
+	function pointAt(x, y, snap) {
 		if (!block) { return; }
 		const r = canvas.getBoundingClientRect();
-		mouse.tx = e.clientX - r.left - w / 2;
-		mouse.ty = h / 2 - (e.clientY - r.top);
-		if (mouse.x < -5e4) { mouse.x = mouse.tx; mouse.y = mouse.ty; }
+		mouse.tx = x - r.left - w / 2;
+		mouse.ty = h / 2 - (y - r.top);
+		if (snap || mouse.x < -5e4) { mouse.x = mouse.tx; mouse.y = mouse.ty; }
 		lastMove = performance.now();
-	});
+	}
+	window.addEventListener('mousemove', e => pointAt(e.clientX, e.clientY, false));
+	// touch: the ripple follows the finger, and moves off the text when it lifts
+	window.addEventListener('touchstart', e => { const p = e.touches[0]; if (p) { pointAt(p.clientX, p.clientY, true); } }, { passive: true });
+	window.addEventListener('touchmove', e => { const p = e.touches[0]; if (p) { pointAt(p.clientX, p.clientY, false); } }, { passive: true });
+	window.addEventListener('touchend', () => { mouse.tx = mouse.ty = -1e5; lastMove = performance.now(); }, { passive: true });
 
 	function draw(now) {
 		uniforms.uTime.value = (now - start) / 1000;

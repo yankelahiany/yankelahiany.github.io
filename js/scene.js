@@ -335,6 +335,8 @@ function init() {
 	controls.autoRotateSpeed = 0.9;
 	controls.minPolarAngle = 0.8;
 	controls.maxPolarAngle = 1.48;
+	// on touch screens a vertical swipe still scrolls the page; a sideways drag spins the model
+	renderer.domElement.style.touchAction = 'pan-y';
 
 	// ---------- liquid reflection: the mirrored models, drawn through a rippling screen pass ----------
 	const rt = new THREE.WebGLRenderTarget(1, 1, { samples: 4 });
@@ -425,7 +427,9 @@ function init() {
 		tag.textContent = h2.textContent.split(':')[0].trim();
 	}
 	function pick() {
-		const line = window.innerHeight * 0.45;
+		// on phones the scene is a band across the top, so measure from just below it
+		const band = window.innerWidth < 768 ? host.offsetHeight : 0;
+		const line = band + (window.innerHeight - band) * (band ? 0.3 : 0.45);
 		let idx = -1;
 		cases.forEach((c, i) => { if (c.getBoundingClientRect().top < line) { idx = i; } });
 		// the last sections can't scroll up to the line, so the bottom of the page selects the last one

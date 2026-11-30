@@ -311,6 +311,20 @@
 			mouse.ty = 1 - (e.clientY - r.top) / Math.max(1, r.height);
 		});
 
+		// touch: a finger on the image works like the cursor (ripples follow it), and lifting it lets the ripple settle
+		function touchAt(e, snap) {
+			var p = e.touches[0];
+			if (!p) { return; }
+			var r = host.getBoundingClientRect();
+			mouse.tx = (p.clientX - r.left) / Math.max(1, r.width);
+			mouse.ty = 1 - (p.clientY - r.top) / Math.max(1, r.height);
+			if (snap) { mouse.x = mouse.tx; mouse.y = mouse.ty; }
+		}
+		host.addEventListener('touchstart', function (e) { touchAt(e, true); hoverTarget = 1; trigger(); }, { passive: true });
+		host.addEventListener('touchmove', function (e) { touchAt(e, false); }, { passive: true });
+		host.addEventListener('touchend', function () { hoverTarget = 0; }, { passive: true });
+		host.addEventListener('touchcancel', function () { hoverTarget = 0; }, { passive: true });
+
 		var t0 = performance.now();
 		function frame(now) {
 			var dt = Math.min(0.1, (now - lastTick) / 1000);
